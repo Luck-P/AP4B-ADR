@@ -30,11 +30,102 @@ public class JoueurEtudiant {
     public List<CarteRessource> getMain() { return main; }
     public List<TicketExamen> getTickets() { return tickets; }
 
+    public void ajouterCarte(CarteRessource carte) {
+        if (carte != null) {
+            this.main.add(carte);
+        }
+    }
+
+    public void retirerCartes(List<CarteRessource> cartes) {
+        for (CarteRessource c : cartes) {
+            this.main.remove(c);
+        }
+    }
+
+    public void ajouterTicket(TicketExamen ticket) {
+        if (ticket != null) {
+            this.tickets.add(ticket);
+        }
+    }
+
     public void ajouterPoints(int points) {
         this.score += points;
     }
 
     public void depenserHeures(int nbHeures) {
         this.heuresRestantes -= nbHeures;
+    }
+
+    /**
+     * Vérifie que les cartes sélectionnées appartiennent au joueur et couvrent le coût de la session.
+     */
+    public boolean possedeCartesPourSession(RouteSession session, List<CarteRessource> cartes) {
+        if (session == null || cartes == null || cartes.size() != session.getLongueur()) {
+            return false;
+        }
+        // Vérifier que chaque carte est bien dans la main du joueur (sans doublon d'instance)
+        List<CarteRessource> copieMain = new ArrayList<>(this.main);
+        for (CarteRessource c : cartes) {
+            if (!copieMain.remove(c)) {
+                return false;
+            }
+        }
+
+        CouleurRessource requise = session.getCouleurRessource();
+        if (requise != CouleurRessource.LIBRE) {
+            for (CarteRessource c : cartes) {
+                if (!c.estJoker() && c.getCouleurRessource() != requise) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Si la session est LIBRE, toutes les cartes non-jokers doivent être du même type
+        CouleurRessource couleurChoisie = null;
+        for (CarteRessource c : cartes) {
+            if (!c.estJoker()) {
+                if (couleurChoisie == null) {
+                    couleurChoisie = c.getCouleurRessource();
+                } else if (c.getCouleurRessource() != couleurChoisie) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Sélectionne automatiquement un ensemble valide de cartes en main pour valider une session,
+     * en utilisant un type de ressource donné (ou celui de la session) puis des jokers si besoin.
+     * Retourne null si le joueur n'a pas assez de cartes.
+     */
+    public List<CarteRessource> selectionnerCartesPourSession(RouteSession session, CouleurRessource couleurPourLibre) {
+        if (session == null) {
+            return null;
+        }
+        CouleurRessource cible = session.getCouleurRessource() == CouleurRessource.LIBRE
+                ? couleurPourLibre
+                : session.getCouleurRessource();
+
+        if (cible == null || cible == CouleurRessource.LIBRE) {
+            return null;
+        }
+
+        List<CarteRessource> selection = new ArrayList<>();
+        if (cible != CouleurRessource.COUP_DE_GENIE) {
+            for (CarteRessource c : main) {
+                if (c.getCouleurRessource() == cible && selection.size() < session.getLongueur()) {
+                    selection.add(c);
+                }
+            }
+        }
+        for (CarteRessource c : main) {
+            if (c.estJoker() && selection.size() < session.getLongueur()) {
+                selection.add(c);
+            }
+        }
+
+        return selection.size() == session.getLongueur() ? selection : null;
     }
 }

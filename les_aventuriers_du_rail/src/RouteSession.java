@@ -33,6 +33,12 @@ public class RouteSession {
         return this.proprietaire == null;
     }
 
+    public boolean relieMemesMatieres(RouteSession autre) {
+        if (autre == null) return false;
+        return (depart.equals(autre.depart) && arrivee.equals(autre.arrivee))
+                || (depart.equals(autre.arrivee) && arrivee.equals(autre.depart));
+    }
+
     public int getPoints() {
         return switch (longueur) {
             case 1 -> 1;
@@ -43,5 +49,13 @@ public class RouteSession {
             case 6 -> 15;
             default -> 0;
         };
+    }
+
+    @Override
+    public String toString() {
+        String etat = proprietaire == null ? "Libre" : "Validée par " + proprietaire.getNom();
+        String binome = estEnBinome ? " [Binôme]" : "";
+        return depart.getNom() + " <-> " + arrivee.getNom()
+                + " (L=" + longueur + ", " + couleurRessource + binome + ") - " + etat;
     }
 }
