@@ -1,7 +1,5 @@
 # Diagramme de Classes Détaillé UML — Séance 2
 
-Ce diagramme approfondit [diagramme_classes_v2.md](file:///c:/Users/fabre/Desktop/FISE/AP4B/projet/les_aventuriers_du_rail/uml/diagramme_classes_v2.md) en intégrant l'ensemble des méthodes métier identifiées grâce aux diagrammes de séquence et d'états-transitions.
-
 ```mermaid
 classDiagram
     class Partie {
