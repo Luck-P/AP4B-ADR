@@ -1,8 +1,3 @@
-// =============================================================================
-// Projet AP4B — Les Aventuriers des Partiels (Édition UTBM)
-// Rapport de Conception — Version 3 (Mise en forme complète)
-// =============================================================================
-
 #let primary = rgb("#1B365D")
 #let accent = rgb("#2B6CB0")
 #let softbg = rgb("#F4F7FA")
@@ -108,10 +103,6 @@
   #image(path, width: width, height: height, fit: "contain")
 ]
 
-// =============================================================================
-// PAGE DE GARDE
-// =============================================================================
-
 #rect(width: 100%, height: 5pt, fill: primary, radius: 2pt)
 #v(2.5em)
 
@@ -165,7 +156,19 @@
       *Élie Fabre*
     ]
   ],
-  
+  [
+    #block(
+      width: 100%,
+      stroke: 0.6pt + bordercol,
+      inset: 12pt,
+      radius: 4pt,
+    )[
+      #text(size: 9pt, weight: "bold", fill: accent)[ENCADREMENT & ÉVALUATION]\
+      #v(0.4em)
+      Fatima-Zahrae El-Qoraychy\
+      Franck Gechter
+    ]
+  ],
 )
 
 #v(1fr)
@@ -182,10 +185,6 @@
 ]
 
 #pagebreak()
-
-// =============================================================================
-// EN-TÊTE, PIED DE PAGE & SOMMAIRE
-// =============================================================================
 
 #set page(
   header: align(right)[
@@ -224,10 +223,6 @@
 
 #pagebreak()
 
-// =============================================================================
-// CORPS DU RAPPORT
-// =============================================================================
-
 = Introduction
 
 == Contexte du projet
@@ -254,14 +249,14 @@
     columns: (1.1fr, 1.3fr, 1.2fr),
     [*Jeu original*], [*Adaptation UTBM*], [*Classe / Symbole Java*],
     [Joueur ($2$ à $5$)], [Étudiant], [#qbg[`JoueurEtudiant`] + #qbg[`CouleurJoueur`]],
-    [$45$ Wagons], [$45$ Heures de concentration], [#qbg[`heuresRestantes`]],
+    [$45$ Wagons], [$20$ Heures de concentration (format compact)], [#qbg[`heuresRestantes`]],
     [Lieu / Ville], [Matière à valider ($12$ matières)], [#qbg[`LieuMatiere`]],
     [Route (longueur $1$ à $6$)], [Session de révision ($23$ liaisons)], [#qbg[`RouteSession`]],
     [Route double], [Session en binôme ($3$ paires)], [#qbg[`estEnBinome`]],
     [8 Cartes Wagon], [8 Ressources d'étude], [#qbg[`CarteRessource`] / #qbg[`CouleurRessource`]],
     [Route Grise], [Révision libre], [#qbg[`LIBRE`]],
     [Locomotive (Joker)], [Coup de génie ($14$ cartes)], [#qbg[`COUP_DE_GENIE`]],
-    [Ticket de destination], [Fiche d'Examen ($15$ fiches)], [#qbg[`TicketExamen`]],
+    [Ticket de destination], [Fiche d'Examen ($25$ fiches)], [#qbg[`TicketExamen`]],
     [Chemin le plus long], [Bonus « Major de Promo » ($+10$ pts)], [#qbg[`calculerCheminPlusLong()`]],
   )
 ]
@@ -272,16 +267,21 @@
 == Règles adaptées
 #h(1em) Le déroulement d'une partie suit fidèlement la structure en trois phases :
 
-+ *État initial :* chaque étudiant démarre avec $0$ point, $45$ heures de concentration, $4$ cartes Ressource et $4$ fiches d'Examen tirées au sort (dont au moins $2$ doivent être conservées). Le plateau expose $5$ cartes Ressource face visible ; si au moins $3$ cartes #qbg[`COUP_DE_GENIE`] apparaissent simultanément dans cette zone, les $5$ cartes sont défaussées et renouvelées.
++ *État initial :* chaque étudiant démarre avec $0$ point, $20$ heures de concentration, $4$ cartes Ressource et $4$ fiches d'Examen tirées au sort parmi une pioche de $25$ fiches (dont au moins $2$ doivent être conservées). Le plateau expose $5$ cartes Ressource face visible ; si au moins $3$ cartes #qbg[`COUP_DE_GENIE`] apparaissent simultanément dans cette zone, les $5$ cartes sont défaussées et renouvelées.
 + *Tour de jeu ($1$ action au choix) :*
   - *Piocher des cartes Ressource :* prendre jusqu'à $2$ cartes (pioche cachée ou zone visible). Prendre un #qbg[`COUP_DE_GENIE`] face visible compte pour $2$ cartes et met immédiatement fin au tour.
   - *Valider une session de révision :* défausser $L$ cartes compatibles avec la ressource exigée (ou d'un même type quelconque si la session est #qbg[`LIBRE`]), dépenser $L$ heures de concentration et marquer les points selon le barème officiel ($1 -> 1$, $2 -> 2$, $3 -> 4$, $4 -> 7$, $5 -> 10$, $6 -> 15$ points). Pour les sessions en binôme, les deux voies ne sont accessibles qu'à $4$ ou $5$ joueurs (et par deux étudiants différents).
   - *Piocher des fiches d'Examen :* tirer jusqu'à $3$ fiches, en conserver au moins $1$ et remettre les autres sous la pioche.
-+ *Fin de partie et score :* dès qu'un étudiant atteint $2$ heures restantes ou moins, chaque joueur (y compris lui-même) joue un dernier tour. Le score final additionne les points des sessions validées, ajoute la valeur des fiches d'Examen réussies, retranche celle des fiches échouées (rattrapage), et accorde $+10$ points au détenteur du plus long enchaînement continu (*Major de Promo*).
++ *Fin de partie et score :* dès qu'un étudiant atteint $2$ heures restantes ou moins, chaque joueur (y compris lui-même) joue un dernier tour. Le score final additionne les points des sessions validées, ajoute la valeur des fiches d'Examen réussies, retranche celle des fiches échouées (rattrapage), et accorde $+10$ points au(x) détenteur(s) du plus long enchaînement continu (*Major de Promo* — en cas d'égalité sur cette longueur, tous les étudiants concernés reçoivent le bonus).
+
+#h(1em) *Départage en cas d'égalité :* conformément aux règles officielles, si plusieurs étudiants terminent avec le même score final, la victoire est attribuée selon l'ordre de priorité suivant :
++ l'étudiant ayant validé le *plus grand nombre de fiches d'Examen* ;
++ si l'égalité persiste, celui détenant le bonus *Major de Promo* (plus long enchaînement continu) ;
++ à défaut, les étudiants ex-æquo *partagent la victoire*.
 
 #v(0.4em)
-#callout("Principe directeur de l'adaptation")[
-  La conservation d'un socle de règles éprouvé garantit l'équilibre ludique de la partie tout en ancrant chaque mécanique (heures, binôme, fiches d'examen, rattrapages) dans l'expérience étudiante à l'UTBM.
+#callout("Calibration du plateau compact")[
+  Sur un plateau resserré de $12$ matières et $23$ liaisons ($71$ tronçons au total, dont $64$ accessibles à $2$ ou $3$ joueurs), conserver les $45$ wagons d'origine rendrait le seuil de fin de partie inatteignable. La réserve est donc calibrée à *$20$ heures de concentration* — à l'image des éditions compactes du jeu original — afin d'éviter tout blocage et d'offrir des parties dynamiques adaptées à la démonstration. De même, la pioche de *$25$ fiches d'Examen* (paires de matières non adjacentes calibrées sur leurs plus courts chemins) garantit la distribution initiale de $4$ fiches par participant jusqu'à $5$ joueurs tout en préservant des pioches en cours de partie.
 ]
 
 = Analyse Fonctionnelle
@@ -296,7 +296,7 @@
 #h(1em) Le diagramme de cas d'utilisation synthétise les fonctionnalités accessibles à chaque rôle ainsi que les dépendances obligatoires (#qbg[`«include»`]) et conditionnelles (#qbg[`«extend»`]). Il ne décrit pas l'ordre chronologique des tours : les contraintes temporelles (*« uniquement pendant son tour »*, *« partie terminée »*) relèvent des préconditions et des diagrammes dynamiques.
 
 #figure(
-  framed-img("assets/diag_cas_utilisation.png", width: 92%),
+  framed-img("assets/diag_cas_utilisation.png", width: 80%),
   caption: [Diagramme de cas d'utilisation — Les Aventuriers des Partiels.]
 )
 
@@ -306,7 +306,7 @@
   #styled-table(
     columns: (0.45fr, 1.3fr, 1.3fr, 1.55fr),
     [*ID*], [*Cas d'utilisation*], [*Acteur & Précondition*], [*Relations UML*],
-    [UC1], [Configurer et démarrer la partie], [Organisateur — partie non démarrée], [#qbg[`«include»`] Choisir fiches initiales (min. $2/4$)],
+    [UC1], [Configurer et démarrer la partie], [Organisateur — partie non démarrée], [#qbg[`«include»`] Choisir fiches initiales (min. $2$ sur $4$)],
     [UC2], [Consulter le plateau, la main et les scores], [Étudiant — partie en cours], [---],
     [UC3], [Piocher des cartes Ressource], [Étudiant — tour du joueur], [#qbg[`«extend»`] Renouveler 5 cartes visibles (si $gt.eq 3$ jokers)],
     [UC4], [Valider une session de révision], [Étudiant — tour du joueur, session libre, cartes & heures suffisantes], [#qbg[`«include»`] Défausser cartes et dépenser heures\ #qbg[`«extend»`] Déclencher dernier tour (si $lt.eq 2$ h)],
@@ -337,15 +337,16 @@
 )
 
 == Justifications des choix de conception
-#h(1em) Plusieurs décisions structurelles ont été prises afin d'éviter la sur-ingénierie et de garantir la cohérence du modèle :
+#h(1em) Plusieurs décisions structurelles ont été prises afin de garantir la cohérence du modèle :
 
-+ *Absence de classe Wagon / Heure :* les $45$ unités de réserve d'un joueur sont strictement fongibles et ne portent ni état individuel ni comportement propre. L'occupation d'une liaison sur le plateau étant déjà mémorisée par #qbg[`RouteSession.proprietaire`] et #qbg[`longueur`], un simple entier #qbg[`int heuresRestantes`] dans #qbg[`JoueurEtudiant`] évite l'instanciation inutile de jusqu'à $225$ objets vides.
++ *Absence de classe Wagon / Heure :* les $20$ heures de réserve d'un joueur sont strictement fongibles et ne portent ni état individuel ni comportement propre. L'occupation d'une liaison sur le plateau étant déjà mémorisée par #qbg[`RouteSession.proprietaire`] et #qbg[`longueur`], un simple entier #qbg[`int heuresRestantes`] dans #qbg[`JoueurEtudiant`] évite l'instanciation inutile de jusqu'à $100$ objets vides.
 + *Séparation de Couleur en deux énumérations :* dans le modèle v1, #qbg[`Couleur`] servait à la fois aux cartes et à l'identité des joueurs. Avec l'adaptation thématique, les cartes représentent des ressources d'étude (#qbg[`CouleurRessource`]) tandis que les joueurs conservent une couleur visuelle (#qbg[`CouleurJoueur`]).
-+ *Qualification précise des relations UML :*
+#block(breakable: false)[
+3. *Qualification précise des relations UML :*
   - *Composition (#qbg[`*--`]) :* #qbg[`Partie`] possède #qbg[`Plateau`] et regroupe ses #qbg[`JoueurEtudiant`] ; #qbg[`Plateau`] contient les #qbg[`LieuMatiere`] et #qbg[`RouteSession`] formant la carte fixe.
   - *Agrégation (#qbg[`o--`]) :* les #qbg[`CarteRessource`] et #qbg[`TicketExamen`] circulent entre #qbg[`Plateau`] (pioche, zone visible, défausse) et #qbg[`JoueurEtudiant`] (main, objectifs) sans dépendance de cycle de vie exclusif.
   - *Association simple (#qbg[`-->`]) :* #qbg[`RouteSession`] référence $2$ #qbg[`LieuMatiere`] et $0..1$ #qbg[`JoueurEtudiant`] propriétaire sans notion de conteneur.
-
+]
 == Diagrammes d'états-transitions
 #h(1em) Trois diagrammes d'états-transitions encadrent les changements d'état critiques et préviennent les transitions illégales :
 - *Cycle de vie de Partie :* enchaînement #qbg[`Configuration`] $->$ #qbg[`ChoixTicketsInitiaux`] $->$ #qbg[`TourEtudiant`] (avec gestion de la 1re et 2e pioche) $->$ #qbg[`DernierTour`] (à $lt.eq 2$ heures) $->$ #qbg[`CalculScores`] $->$ #qbg[`Terminee`].
@@ -430,7 +431,7 @@
   #styled-table(
     columns: (1.4fr, 2fr, 0.6fr),
     [*Test exécuté*], [*Comportement vérifié*], [*Statut*],
-    [#qbg[`testInitialisationEtDistribution`]], [$12$ matières, $5$ cartes visibles, $4$ cartes et $45$ h/joueur, $110$ cartes totales], [Validé],
+    [#qbg[`testInitialisationEtDistribution`]], [$12$ matières, $25$ fiches, $5$ cartes visibles, $4$ cartes et $20$ h/joueur, $110$ cartes totales], [Validé],
     [#qbg[`testRegleTroisCoupsDeGenie`]], [Renouvellement et défausse des $5$ cartes si $gt.eq 3$ jokers visibles], [Validé],
     [#qbg[`testValidationSessionEtBinome`]], [Paiement avec jokers, blocage voie jumelle à $2$ joueurs, ouverture à $4$ joueurs], [Validé],
     [#qbg[`testGestionToursEtDernierTour`]], [Déclenchement à $lt.eq 2$ h et exactement $1$ dernier tour par étudiant], [Validé],
@@ -458,6 +459,19 @@ Extrait de la sortie console obtenue avec #qbg[`java -jar aventuriers_des_partie
 + Concevoir et intégrer l'*interface graphique (GUI)* permettant la visualisation interactive du plateau des $12$ matières, la sélection visuelle des cartes Ressource et la validation directe des sessions de révision.
 + Réaliser des tests de parties complètes via l'interface graphique.
 + Mettre à jour le présent rapport de conception avec l'architecture de la couche graphique et enregistrer la vidéo de démonstration d'environ $5$ minutes.
+
+== Répartition du travail & organisation du binôme
+#h(1em) Bien que l'architecture globale, les revues de code et la rédaction du rapport soient menées conjointement, les principaux pôles de conception et d'implémentation sont répartis de la manière suivante:
+
+#v(0.3em)
+#align(center)[
+  #styled-table(
+    columns: (0.8fr, 2.6fr),
+    [*Membre*], [*Domaines principaux*],
+    [*Luck Poyet*], [Analyse fonctionnelle (acteurs et cas d'utilisation), calibration des règles ($20$ h, $25$ fiches, départage), modélisation dynamique (états-transitions et séquence), orchestration (#qbg[`Partie`], #qbg[`JoueurEtudiant`], #qbg[`TicketExamen`]), algorithmes BFS/DFS et tests console (#qbg[`JeuConsole`], #qbg[`TestCoeurLogique`]).],
+    [*Élie Fabre*], [Modélisation statique (diagramme de classes et relations UML), architecture des packages, entités du graphe et des ressources (#qbg[`Plateau`], #qbg[`LieuMatiere`], #qbg[`RouteSession`], #qbg[`CarteRessource`], énumérations), règles des sessions en binôme et gestion des pioches / $3$ jokers.],
+  )
+]
 
 == Conclusion
 #h(1em) Au terme de cette phase de conception, l'ensemble des règles adaptées au thème *Révisions & Examens* a été formalisé à travers des diagrammes UML cohérents (cas d'utilisation, classes détaillé, états-transitions et séquence). Le cœur fonctionnel Java est complet, modulaire et validé par des tests automatisés en console, offrant une base solide pour aborder le développement de l'interface graphique.

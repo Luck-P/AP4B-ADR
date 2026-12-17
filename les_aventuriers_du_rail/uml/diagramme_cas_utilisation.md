@@ -56,7 +56,7 @@ flowchart LR
 - **Scénario nominal :**
   1. L'organisateur saisit le nombre de joueurs (`2` à `5`), leurs noms et leurs couleurs (`CouleurJoueur`).
   2. Le système initialise le `Plateau` (matières, sessions, pioches, `5` cartes visibles).
-  3. Le système distribue à chaque étudiant `45` heures de concentration, `4` `CarteRessource` et `4` `TicketExamen`.
+  3. Le système distribue à chaque étudiant `20` heures de concentration, `4` `CarteRessource` et `4` `TicketExamen`.
   4. **`«include»` Choisir fiches d'examen initiales :** chaque étudiant sélectionne au moins `2` `TicketExamen` à conserver.
 
 ### UC2 — Consulter le plateau, la main et les scores

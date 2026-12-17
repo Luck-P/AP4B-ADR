@@ -9,7 +9,7 @@ Adaptation thématique du jeu de société *Les Aventuriers du Rail* autour de l
 
 ## 1. Principe et adaptation thématique
 
-Les `2` à `5` joueurs incarnent des étudiants (`JoueurEtudiant`) qui doivent valider des sessions de révision (`RouteSession`) reliant différentes matières (`LieuMatiere` : *Maths, Physique, Anglais, AP4B, Algo, BDD, Réseaux, Système, Électronique, Mécanique, Management, Projet*) afin de compléter leurs fiches d'Examen (`TicketExamen`) avant la fin de leurs `45` heures de concentration (`heuresRestantes`).
+Les `2` à `5` joueurs incarnent des étudiants (`JoueurEtudiant`) qui doivent valider des sessions de révision (`RouteSession`) reliant différentes matières (`LieuMatiere` : *Maths, Physique, Anglais, AP4B, Algo, BDD, Réseaux, Système, Électronique, Mécanique, Management, Projet*) afin de compléter leurs fiches d'Examen (`TicketExamen`, `25` fiches) avant la fin de leurs `20` heures de concentration (`heuresRestantes`).
 
 - **8 ressources d'étude (`CouleurRessource`) :** `ANNALES`, `FICHE_SYNTHESE`, `DIAPORAMA`, `COURS_PAPIER`, `ENTRAIDE`, `FICHE_TD`, `ASSISTANT_IA`, `TUTORAT`
 - **Session libre :** `LIBRE` (ex-route grise)

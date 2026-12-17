@@ -7,10 +7,12 @@ import java.util.List;
  * Représente un joueur étudiant (équivalent de Joueur).
  */
 public class JoueurEtudiant {
+    public static final int HEURES_INITIALES = 20;
+
     private final String nom;
     private final CouleurJoueur couleurJoueur;
     private int score;
-    private int heuresRestantes; // Équivalent des 45 wagons d'origine
+    private int heuresRestantes; // Adapté à 20 heures pour le plateau compact de 12 matières (ex-45 wagons)
     private final List<CarteRessource> main;
     private final List<TicketExamen> tickets;
 
@@ -18,7 +20,7 @@ public class JoueurEtudiant {
         this.nom = nom;
         this.couleurJoueur = couleurJoueur;
         this.score = 0;
-        this.heuresRestantes = 45;
+        this.heuresRestantes = HEURES_INITIALES;
         this.main = new ArrayList<>();
         this.tickets = new ArrayList<>();
     }

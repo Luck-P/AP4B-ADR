@@ -91,7 +91,7 @@ public class Plateau {
         }
         Collections.shuffle(piocheCartes);
 
-        // 4. Création des fiches d'Examen
+        // 4. Création des 25 fiches d'Examen (garantit la distribution initiale 4/joueur jusqu'à 5 joueurs)
         piocheTickets.add(new TicketExamen(maths, projet, 9));
         piocheTickets.add(new TicketExamen(physique, reseaux, 10));
         piocheTickets.add(new TicketExamen(meca, management, 11));
@@ -107,6 +107,16 @@ public class Plateau {
         piocheTickets.add(new TicketExamen(ap4b, anglais, 6));
         piocheTickets.add(new TicketExamen(bdd, elec, 8));
         piocheTickets.add(new TicketExamen(algo, physique, 5));
+        piocheTickets.add(new TicketExamen(ap4b, reseaux, 5));
+        piocheTickets.add(new TicketExamen(maths, meca, 5));
+        piocheTickets.add(new TicketExamen(algo, projet, 6));
+        piocheTickets.add(new TicketExamen(anglais, bdd, 6));
+        piocheTickets.add(new TicketExamen(physique, systeme, 7));
+        piocheTickets.add(new TicketExamen(maths, reseaux, 7));
+        piocheTickets.add(new TicketExamen(ap4b, meca, 8));
+        piocheTickets.add(new TicketExamen(bdd, physique, 8));
+        piocheTickets.add(new TicketExamen(algo, anglais, 9));
+        piocheTickets.add(new TicketExamen(management, elec, 12));
         Collections.shuffle(piocheTickets);
 
         // 5. Mise en place des 5 cartes face visible

@@ -41,9 +41,11 @@ public class TestCoeurLogique {
 
         Plateau plateau = partie.getPlateau();
         verifier(plateau.getLieuxMatieres().size() == 12, "Le plateau doit contenir 12 matières.");
+        verifier(plateau.getPiocheTickets().size() == 25, "Le paquet de fiches d'Examen doit contenir 25 fiches.");
         verifier(plateau.getCartesVisibles().size() == 5, "5 cartes doivent être visibles au départ.");
         verifier(alice.getMain().size() == 4 && bob.getMain().size() == 4, "Chaque joueur reçoit 4 cartes.");
-        verifier(alice.getHeuresRestantes() == 45, "Chaque joueur démarre avec 45 heures.");
+        verifier(alice.getHeuresRestantes() == JoueurEtudiant.HEURES_INITIALES,
+                "Chaque joueur démarre avec 20 heures.");
 
         int totalCartes = plateau.getPiocheCartes().size()
                 + plateau.getDefausseCartes().size()
@@ -101,7 +103,8 @@ public class TestCoeurLogique {
         List<CarteRessource> selection = alice.selectionnerCartesPourSession(voie1, couleur1);
         verifier(partie2J.validerSession(alice, voie1, selection), "Alice doit pouvoir valider voie1.");
         verifier(alice.getScore() == voie1.getPoints(), "Le score d'Alice doit augmenter.");
-        verifier(alice.getHeuresRestantes() == 45 - voie1.getLongueur(), "Les heures doivent être dépensées.");
+        verifier(alice.getHeuresRestantes() == JoueurEtudiant.HEURES_INITIALES - voie1.getLongueur(),
+                "Les heures doivent être dépensées.");
         verifier(!partie2J.getPlateau().estSessionDisponible(voie2, 2, bob),
                 "À 2 joueurs, voie2 doit être bloquée pour Bob.");
 
@@ -121,7 +124,7 @@ public class TestCoeurLogique {
         partie.ajouterJoueur(bob);
         partie.demarrer();
 
-        alice.depenserHeures(43); // il reste 2 heures à Alice -> déclenche le dernier tour
+        alice.depenserHeures(JoueurEtudiant.HEURES_INITIALES - 2); // il reste 2 heures à Alice -> déclenche le dernier tour
         partie.tourSuivant(); // fin du tour d'Alice
         verifier(partie.isDernierTourDeclenche(), "Le dernier tour doit être déclenché à <= 2 heures.");
         verifier(!partie.estTerminee(), "La partie ne doit pas finir immédiatement : Bob et Alice ont 1 dernier tour.");

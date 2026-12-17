@@ -7,7 +7,7 @@
 
 ## 1. Configuration et État Initial
 - **Étudiants (`JoueurEtudiant`) :** `2` à `5` joueurs, identifiés par une couleur (`CouleurJoueur` : `BLEU`, `ROUGE`, `VERT`, `JAUNE`, `VIOLET`).
-  - Chaque étudiant commence avec **`0` point**, **`45` heures de concentration** (`heuresRestantes`, équivalent des 45 wagons), **`4` cartes Ressource** (`CarteRessource`) et **`4` fiches d'Examen** (`TicketExamen`, dont au moins **`2`** doivent être conservées).
+  - Chaque étudiant commence avec **`0` point**, **`20` heures de concentration** (`heuresRestantes`, adaptées depuis les 45 wagons au format compact du plateau de 12 matières), **`4` cartes Ressource** (`CarteRessource`) et **`4` fiches d'Examen** (`TicketExamen` parmi une pioche de `25` fiches, dont au moins **`2`** doivent être conservées).
 - **Cartes Ressource (`CarteRessource` / `CouleurRessource`, 110 au total) :**
   - `12` cartes pour chacune des 8 ressources d'étude :
     - `ANNALES` (annales d'examens)
@@ -45,4 +45,5 @@
   - Points des sessions de révision validées (`RouteSession`)
   - `+ valeur` de chaque `TicketExamen` réussi (les deux matières sont reliées par les sessions du joueur)
   - `- valeur` de chaque `TicketExamen` échoué (rattrapage !)
-  - `+ 10 pts` de **Bonus « Major de Promo »** pour l'étudiant ayant la plus longue chaîne continue de sessions de révision.
+  - `+ 10 pts` de **Bonus « Major de Promo »** pour l'étudiant ayant la plus longue chaîne continue de sessions de révision (tous les ex-æquo marquent les 10 points).
+- **Départage en cas d'égalité :** si plusieurs étudiants terminent avec le même score final, celui ayant validé le plus grand nombre de fiches d'Examen l'emporte ; si l'égalité persiste, le détenteur du bonus *Major de Promo* gagne ; dans le cas contraire, la victoire est partagée.
