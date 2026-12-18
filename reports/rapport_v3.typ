@@ -152,7 +152,7 @@
     )[
       #text(size: 9pt, weight: "bold", fill: accent)[RÉALISÉ PAR]\
       #v(0.4em)
-      *Luck Poyet*\
+      *Luck Poyet* #h(1fr) *Groupe* $10$\
       *Élie Fabre*
     ]
   ],
